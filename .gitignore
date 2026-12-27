@@ -1,0 +1,6 @@
+data/
+STATUS.md
+__pycache__/
+*.db
+*.log
+.venv/
