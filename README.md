@@ -60,3 +60,6 @@ Python standard library plus `pyserial`, and one HTML page with no build step.
 Run the tests with `python -m unittest test_app` (needs no hardware).
 
 Reports from other Ampinvt models are welcome: model, wiring, and what each register showed next to the inverter's screen.
+
+## License
+[MIT](LICENSE)
