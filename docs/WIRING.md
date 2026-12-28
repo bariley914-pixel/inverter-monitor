@@ -9,7 +9,9 @@ Confirmed on one 1200 W, 12 V Ampinvt inverter-charger. Other models may differ,
 | 3 to 7 | leave empty | nothing |
 | 8 | ground | GND |
 
-Pin 7 is listed as a supply pin on a related Ampinvt solar controller. Never connect it, or the adapter's +5V terminal.
+> **Warning: pins 6 and 7 can carry power.** Two other projects report about **18.5 V on pin 6** of HT-series units, which will
+> destroy an RS485 adapter, and [one measured](https://github.com/Bgilsing/ampinvt-ht12212-modbus) 5 V on pin 7. Never connect either one, or the adapter's +5V terminal.
+> We have not measured pin 6 on our own unit.
 
 The RJ45 is **not a network port**. Never plug it into a router, switch or computer Ethernet jack.
 
@@ -20,7 +22,7 @@ The RJ45 is **not a network port**. Never plug it into a router, switch or compu
 
 ## Connect
 1. Strip the wires so no bare copper shows outside the terminals. Tug each one.
-2. Line up 1 with 1 if your breakout uses a plug-in terminal block.
+2. If your breakout uses a plug-in terminal block, line up 1 with 1. Reversed or shifted by a position, it can put pin 6 or 7 onto the adapter.
 3. Turning the inverter off first is safest. If you must do it live, plug the Ethernet cable into the inverter last.
 4. If you need to swap A and B, unplug the Ethernet cable first.
 

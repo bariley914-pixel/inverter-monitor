@@ -3,6 +3,10 @@
 Standard Modbus RTU, 9600 baud, 8N1, address 1, normal Modbus CRC. Ampinvt's solar controllers are reported to use a
 different, proprietary format, so guides for those do not apply to this inverter.
 
+The same protocol was documented earlier for the HT-1200W12V by [Bgilsing](https://github.com/Bgilsing/ampinvt-ht12212-modbus) and for the
+HT-800W12V by [donjakobo](https://github.com/donjakobo/ampinvt-ht800w12v-esphome), who also hosts the manufacturer's protocol document.
+We found those after doing our own testing. The "Reported" entries below come from them.
+
 Observed on one 1200 W, 12 V unit. "Confirmed" means it matched the inverter's screen. "Inferred" means it fits the
 numbers but has not been proven.
 
@@ -16,9 +20,11 @@ numbers but has not been proven.
 | 3 | AC output frequency | /10 Hz | Inferred |
 | 4 | Output current, whole amps only | /10 A | Inferred |
 | 5 | Output power, always register 2 x register 4 | W | Inferred |
-| 6 | Load percent | 1 % | Inferred |
+| 6 | Load percent | 1 % | Inferred here; reported as vendor-documented |
 | 7 | Battery voltage | /10 V | Confirmed |
 | 9 | Battery percent | 1 % | Inferred |
+| 32 | Status bits: 0 wall power normal, 1 charging, 2 inverter active, 8 output enabled | bits | Reported. We saw 259 (bits 0, 1 and 8) on wall power, which fits. Not used by the app yet |
+| 35 | Event code, 0 is normal | 0 to 9 | Reported. We saw 0. Not used by the app yet |
 | 13, 14 | Perhaps temperatures, but never moved from 250 | /10 C | Unproven, not used |
 
 ### Load behaviour

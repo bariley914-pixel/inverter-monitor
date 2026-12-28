@@ -1,14 +1,14 @@
 # Inverter Monitor
 
-A small, read-only phone dashboard for an Ampinvt inverter-charger, using a cheap USB-to-RS485 adapter.
+A small, read-only phone dashboard for an Ampinvt inverter-charger / UPS, using Modbus RTU over a cheap USB-to-RS485 adapter.
 No cloud, no vendor app, no Wi-Fi module. It runs on a computer you already have, and you open it from
 anywhere over your own [Tailscale](https://tailscale.com) network.
 
 It shows wall or battery power, battery voltage, approximate load, input and output voltage, up to 90 days of
 history, and a log of outages. It can show several inverters on one page.
 
-> **Status:** works on one Ampinvt 1200 W, 12 V unit. Register meanings were worked out by testing, not from a
-> vendor document. This project is not affiliated with Ampinvt. Use it at your own risk.
+> **Status:** works on one Ampinvt 1200 W, 12 V unit. Related projects report the same
+> protocol on the HT-1200W12V (HT-12212) and HT-800W12V. Register meanings here were worked out by testing. This project is not affiliated with Ampinvt. Use it at your own risk.
 
 ## Read-only by design
 The app only ever sends Modbus function 4 (read input registers). It has no code to write settings, because a wrong
@@ -22,7 +22,7 @@ write could change charge voltages or cutoffs.
 - A Windows PC, or a Debian/Ubuntu/Mint machine, with Python 3
 
 ## Setup
-1. Wire it: [docs/WIRING.md](docs/WIRING.md). **Check the pins with a meter first.**
+1. Wire it: [docs/WIRING.md](docs/WIRING.md). **Check the pins with a meter first:** others report about 18.5 V on pin 6, enough to destroy an adapter.
 2. Install it from this folder:
    - Windows: `powershell -ExecutionPolicy Bypass -File install.ps1 -Name "Shop"`
    - Linux: `bash install.sh "House"` (syntax-checked, not yet run on real hardware)
@@ -54,6 +54,12 @@ Install it on each computer, then add the others on the one whose page you open:
 - [Modbus protocol and register map](docs/PROTOCOL.md)
 - [Backup power notes: runtime, batteries, generators](docs/BACKUP-POWER.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
+
+## Related projects
+- [Bgilsing/ampinvt-ht12212-modbus](https://github.com/Bgilsing/ampinvt-ht12212-modbus): earlier HT-1200W12V register map, pinout, and a Modbus TCP gateway for Home Assistant.
+- [donjakobo/ampinvt-ht800w12v-esphome](https://github.com/donjakobo/ampinvt-ht800w12v-esphome): HT-800W12V on an ESP32 with ESPHome, plus the manufacturer's protocol document.
+
+Use those if you run Home Assistant. This one is for a plain phone page served by an ordinary PC, with no Home Assistant or ESP32.
 
 ## Development
 Python standard library plus `pyserial`, and one HTML page with no build step.
